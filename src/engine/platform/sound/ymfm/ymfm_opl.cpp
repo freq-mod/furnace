@@ -860,7 +860,7 @@ uint8_t y8950::read_data()
 			result = m_fm.intf().ymfm_external_read(ACCESS_IO, 1);
 			break;
 
-		case 0x09:  // ADPCM data
+		case 0x0f:  // ADPCM data
 		case 0x1a:
 			result = m_adpcm_b.read(m_address - 0x07);
 			break;
@@ -931,6 +931,8 @@ void y8950::write_data(uint8_t data)
 	{
 		case 0x04:  // IRQ control
 			m_fm.write(m_address, data);
+      if ((data & STATUS_ADPCM_B_EOS) != 0)
+        m_adpcm_b.clear_status(adpcm_b_channel::STATUS_EOS);
 			read_status();
 			break;
 
